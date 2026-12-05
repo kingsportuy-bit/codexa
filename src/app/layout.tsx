@@ -5,6 +5,7 @@ import SmoothScroll from "@/components/SmoothScroll";
 import { BackgroundScene } from "@/components/BackgroundScene";
 import { ShootingStars } from "@/components/ShootingStars";
 import { ChatWidgetProvider } from "@/components/ChatWidget";
+import { MotionModeProvider } from "@/components/MotionMode";
 
 // Configuración de fuentes de Google
 const spaceGrotesk = Space_Grotesk({
@@ -26,10 +27,24 @@ const outfit = Outfit({
 });
 
 export const metadata: Metadata = {
-  title: "Codexa - Software a medida",
-  description: "Desarrollo de software a medida, productos SaaS, e integración de inteligencia artificial con agentes que atienden por WhatsApp.",
+  metadataBase: new URL("https://kodebix.com"),
+  title: {
+    default: "KODEBIX | Productos digitales para operaciones que necesitan orden",
+    template: "%s | KODEBIX",
+  },
+  description: "KODEBIX crea productos para conectar clientes, conversaciones, agendas, pedidos y equipos en procesos claros.",
   icons: {
-    icon: "/faviconcodexa.png",
+    icon: [{ url: "/icon.svg", type: "image/svg+xml" }],
+    shortcut: "/icon.svg",
+    apple: "/icon.svg",
+  },
+  openGraph: {
+    title: "KODEBIX | Productos digitales para operaciones que necesitan orden",
+    description: "Productos digitales para convertir operaciones dispersas en procesos claros.",
+    url: "https://kodebix.com",
+    siteName: "KODEBIX",
+    locale: "es_UY",
+    type: "website",
   },
 };
 
@@ -44,13 +59,13 @@ export default function RootLayout({
         suppressHydrationWarning
         className={`${spaceGrotesk.variable} ${inter.variable} ${outfit.variable} font-sans bg-black text-white antialiased`}
       >
-        <BackgroundScene />
-        <ShootingStars />
-        <SmoothScroll>
-          <ChatWidgetProvider>
-            {children}
-          </ChatWidgetProvider>
-        </SmoothScroll>
+        <MotionModeProvider>
+          <BackgroundScene />
+          <ShootingStars />
+          <SmoothScroll>
+            <ChatWidgetProvider>{children}</ChatWidgetProvider>
+          </SmoothScroll>
+        </MotionModeProvider>
       </body>
     </html>
   );

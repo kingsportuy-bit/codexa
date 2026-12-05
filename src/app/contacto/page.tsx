@@ -1,41 +1,24 @@
-"use client";
-
-import { useEffect } from "react";
-import { useChatWidget } from "../../components/ChatWidget";
-import Navbar from "../../components/Navbar";
-import { Footer } from "../../components/Footer";
+import Navbar from "@/components/Navbar";
+import { Footer } from "@/components/Footer";
+import { ContactTrigger } from "@/components/ContactTrigger";
 
 export default function ContactoPage() {
-    const { open } = useChatWidget();
-
-    // Auto-open the chat widget when visiting /contacto
-    useEffect(() => {
-        const timer = setTimeout(() => open(), 500);
-        return () => clearTimeout(timer);
-    }, [open]);
-
-    return (
-        <main className="relative min-h-screen flex flex-col">
-            <Navbar />
-            <section className="flex-1 flex flex-col items-center justify-center px-4 pt-24 pb-20 text-center">
-                <p className="text-accent text-sm uppercase tracking-[0.3em] font-bold mb-4">Contacto</p>
-                <h1
-                    className="text-5xl md:text-7xl font-black text-white mb-6 uppercase tracking-tight"
-                    style={{ fontFamily: 'var(--font-outfit), sans-serif' }}
-                >
-                    HABLEMOS
-                </h1>
-                <p className="text-xl text-zinc-400 max-w-xl mx-auto mb-10">
-                    Usá el chat en la esquina inferior derecha para contarnos sobre tu proyecto o agendar una llamada.
-                </p>
-                <button
-                    onClick={open}
-                    className="group flex items-center gap-3 px-8 py-4 bg-accent text-black font-semibold rounded-full hover:bg-accent/90 transition-all duration-300 hover:scale-105 shadow-[0_0_40px_rgba(0,229,209,0.25)]"
-                >
-                    <span>Abrir chat</span>
-                </button>
-            </section>
-            <Footer />
-        </main>
-    );
+  return (
+    <main className="relative min-h-screen">
+      <Navbar />
+      <section className="flex min-h-[82svh] items-center px-6 pb-24 pt-36">
+        <div className="mx-auto w-full max-w-5xl">
+          <p className="section-kicker">Contacto</p>
+          <h1 className="mt-6 max-w-4xl font-[var(--font-outfit)] text-5xl font-medium leading-[0.98] tracking-[-0.055em] text-white md:text-8xl">
+            Contanos cómo funciona hoy tu operación.
+          </h1>
+          <p className="mt-8 max-w-2xl text-lg leading-8 text-white/58">
+            No hace falta llegar con una solución definida. Empecemos por entender dónde se dispersa la información y qué necesita seguimiento.
+          </p>
+          <ContactTrigger className="primary-cta mt-10" />
+        </div>
+      </section>
+      <Footer />
+    </main>
+  );
 }

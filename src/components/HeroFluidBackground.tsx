@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useRef, useEffect } from "react";
-// @ts-ignore
 import { Renderer, Camera, Transform, Program, Mesh, Plane } from "ogl";
 
 type HeroFluidBackgroundProps = {
@@ -230,7 +229,7 @@ export function HeroFluidBackground({
       cameraRef.current = null;
       meshRef.current = null;
     };
-  }, []);
+  }, [hue, saturation, chroma]);
 
   useEffect(() => {
     if (!meshRef.current) return;

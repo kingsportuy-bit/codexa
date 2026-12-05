@@ -2,12 +2,7 @@
 
 import Navbar from "../components/Navbar";
 import { Hero } from "../components/Hero";
-import { ShowreelSection } from "../components/ShowreelSection";
-import { SocialProofSection } from "../components/SocialProofSection";
-import { ProcessStorySection } from "../components/ProcessStorySection";
-import { ProductsHeader } from "../components/ProductsHeader";
-import { BarberoXScene } from "../components/BarberoXScene";
-import { FinalCTASection } from "../components/FinalCTASection";
+import { KodebixLanding } from "../components/KodebixLanding";
 import { Footer } from "../components/Footer";
 
 export default function Home() {
@@ -15,12 +10,7 @@ export default function Home() {
     <main className="relative">
       <Navbar />
       <Hero />
-      <ShowreelSection />
-      <SocialProofSection />
-      <ProcessStorySection />
-      <ProductsHeader />
-      <BarberoXScene />
-      <FinalCTASection />
+      <KodebixLanding />
       <Footer />
     </main>
   );

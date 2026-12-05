@@ -9,7 +9,7 @@ gsap.registerPlugin(ScrollTrigger);
 
 const testimonials = [
     {
-        quote: "Codexa transformó nuestra idea en una app funcional en 10 semanas. El equipo es increíblemente profesional y siempre disponible.",
+        quote: "KODEBIX transformó nuestra idea en una app funcional en 10 semanas. El equipo es increíblemente profesional y siempre disponible.",
         author: "María González",
         role: "CEO, TechStart UY",
         rating: 5

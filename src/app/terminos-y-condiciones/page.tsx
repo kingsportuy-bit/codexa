@@ -1,8 +1,8 @@
 import React from 'react';
 
 export const metadata = {
-  title: 'Términos y Condiciones | Codexa',
-  description: 'Condiciones del servicio de Codexa',
+  title: 'Términos y Condiciones | KODEBIX',
+  description: 'Condiciones del servicio de KODEBIX',
 };
 
 export default function TerminosYCondiciones() {
@@ -36,21 +36,21 @@ export default function TerminosYCondiciones() {
           <section>
             <h2 className="text-2xl font-semibold text-white mt-8 mb-4">3. Propiedad Intelectual</h2>
             <p>
-              El servicio y su contenido original, características y funcionalidad son y seguirán siendo propiedad exclusiva de Codexa y sus licenciantes. El servicio está protegido por derechos de autor, marcas registradas y otras leyes.
+              El servicio y su contenido original, características y funcionalidad son y seguirán siendo propiedad exclusiva de KODEBIX y sus licenciantes. El servicio está protegido por derechos de autor, marcas registradas y otras leyes.
             </p>
           </section>
 
           <section>
             <h2 className="text-2xl font-semibold text-white mt-8 mb-4">4. Enlaces a otros sitios web</h2>
             <p>
-              Nuestro Servicio puede contener enlaces a sitios web de terceros o servicios que no son propiedad ni están controlados por Codexa. No tenemos control ni asumimos ninguna responsabilidad por el contenido, las políticas de privacidad o las prácticas de los sitios web o servicios de terceros.
+              Nuestro Servicio puede contener enlaces a sitios web de terceros o servicios que no son propiedad ni están controlados por KODEBIX. No tenemos control ni asumimos ninguna responsabilidad por el contenido, las políticas de privacidad o las prácticas de los sitios web o servicios de terceros.
             </p>
           </section>
 
           <section>
             <h2 className="text-2xl font-semibold text-white mt-8 mb-4">5. Limitación de responsabilidad</h2>
             <p>
-              En ningún caso Codexa, ni sus directores, empleados, socios, agentes, proveedores o afiliados, serán responsables de ningún daño indirecto, incidental, especial, consecuente o punitivo.
+              En ningún caso KODEBIX, ni sus directores, empleados, socios, agentes, proveedores o afiliados, serán responsables de ningún daño indirecto, incidental, especial, consecuente o punitivo.
             </p>
           </section>
 

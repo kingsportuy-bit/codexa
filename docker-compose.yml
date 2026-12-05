@@ -1,35 +1,40 @@
-version: '3.8'
+version: "3.8"
 
 services:
-  codexa-web:
-    image: codexa:latest  
+  web:
+    image: ${KODEBIX_IMAGE:?KODEBIX_IMAGE is required}
     deploy:
       replicas: 1
+      update_config:
+        order: start-first
+        parallelism: 1
+        delay: 5s
+        failure_action: rollback
+        monitor: 30s
+      rollback_config:
+        order: start-first
+        parallelism: 1
       restart_policy:
         condition: on-failure
         delay: 5s
         max_attempts: 3
       labels:
         - "traefik.enable=true"
-        - "traefik.http.routers.codexa.rule=Host(`codexa.uy`)"
-        - "traefik.http.routers.codexa.entrypoints=websecure"
-        - "traefik.http.routers.codexa.tls.certresolver=letsencryptresolver"
-        - "traefik.http.services.codexa.loadbalancer.server.port=3000"
-        - "traefik.docker.network=codexanet"  
-        
-        # Redirect HTTP to HTTPS (como en MiBarber)
-        - "traefik.http.routers.codexa-http.rule=Host(`codexa.uy`)"
-        - "traefik.http.routers.codexa-http.entrypoints=web"
-        - "traefik.http.routers.codexa-http.middlewares=redirect-to-https"
-        - "traefik.http.middlewares.redirect-to-https.redirectscheme.scheme=https"
-        - "traefik.http.middlewares.redirect-to-https.redirectscheme.permanent=true"
+        - "traefik.http.routers.kodebix.rule=Host(`kodebix.com`) || Host(`www.kodebix.com`)"
+        - "traefik.http.routers.kodebix.entrypoints=websecure"
+        - "traefik.http.routers.kodebix.tls.certresolver=letsencryptresolver"
+        - "traefik.http.services.kodebix.loadbalancer.server.port=3000"
+        - "traefik.docker.network=codexanet"
+        - "traefik.http.routers.kodebix-http.rule=Host(`kodebix.com`) || Host(`www.kodebix.com`)"
+        - "traefik.http.routers.kodebix-http.entrypoints=web"
+        - "traefik.http.routers.kodebix-http.middlewares=kodebix-redirect-to-https"
+        - "traefik.http.middlewares.kodebix-redirect-to-https.redirectscheme.scheme=https"
+        - "traefik.http.middlewares.kodebix-redirect-to-https.redirectscheme.permanent=true"
     networks:
       - codexanet
     environment:
       - NODE_ENV=production
       - PORT=3000
-      - NEXT_PUBLIC_SUPABASE_URL=https://supabasecodexa.codexa.uy
-      - NEXT_PUBLIC_SUPABASE_ANON_KEY=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.ewogICJyb2xlIjogImFub24iLAogICJpc3MiOiAic3VwYWJhc2UiLAogICJpYXQiOiAxNzE1MDUwODAwLAogICJleHAiOiAxODcyODE3MjAwCn0._7l1lovT1XijXtfVT2hrehUwSATfKL4XNJFbhgmaINM
 
 networks:
   codexanet:

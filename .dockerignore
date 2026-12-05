@@ -1,6 +1,10 @@
 # Excluir archivos y directorios innecesarios para la construcción
 node_modules
 .next
+.git
+temp-app
+data
+public/barberox
 out
 dist
 build
@@ -9,7 +13,7 @@ build
 *.log
 
 # Archivos de entorno
-.env*.local
+.env*
 
 # Archivos del sistema
 .DS_Store

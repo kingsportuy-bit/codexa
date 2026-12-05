@@ -1,8 +1,8 @@
 import React from 'react';
 
 export const metadata = {
-  title: 'Eliminación de Datos | Codexa',
-  description: 'Instrucciones para la eliminación de datos de usuario en Codexa',
+  title: 'Eliminación de Datos | KODEBIX',
+  description: 'Instrucciones para la eliminación de datos de usuario en KODEBIX',
 };
 
 export default function EliminacionDeDatos() {
@@ -17,7 +17,7 @@ export default function EliminacionDeDatos() {
           <section>
             <h2 className="text-2xl font-semibold text-white mt-8 mb-4">Derecho a la eliminación de datos</h2>
             <p>
-              En Codexa, respetamos su privacidad y su derecho a controlar sus datos personales. De acuerdo con las regulaciones de privacidad vigentes, usted tiene el derecho de solicitar la eliminación de todos los datos personales que hemos recopilado sobre usted.
+              En KODEBIX, respetamos su privacidad y su derecho a controlar sus datos personales. De acuerdo con las regulaciones de privacidad vigentes, usted tiene el derecho de solicitar la eliminación de todos los datos personales que hemos recopilado sobre usted.
             </p>
           </section>
 

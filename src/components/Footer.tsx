@@ -1,53 +1,21 @@
-"use client";
+import Link from "next/link";
+import { KodebixLogo } from "./KodebixLogo";
 
-import { useEffect, useRef } from "react";
-import { gsap } from "gsap";
-import { ScrollTrigger } from "gsap/dist/ScrollTrigger";
-
-gsap.registerPlugin(ScrollTrigger);
-
-export function Footer({ theme = 'default' }: { theme?: 'default' | 'barberox' }) {
-    const containerRef = useRef<HTMLElement | null>(null);
-
-    useEffect(() => {
-        if (!containerRef.current) return;
-
-        const ctx = gsap.context(() => {
-            gsap.from(containerRef.current, {
-                opacity: 0,
-                y: 40,
-                duration: 0.8,
-                ease: "power3.out",
-                scrollTrigger: {
-                    trigger: containerRef.current,
-                    start: "top 95%",
-                    toggleActions: "play none none reverse"
-                }
-            });
-        });
-
-        return () => ctx.revert();
-    }, []);
-
-    const isBarberoX = theme === 'barberox';
-
-    return (
-        <footer
-            ref={containerRef}
-            className={`py-8 border-t relative z-20 text-center text-sm ${isBarberoX
-                    ? "border-orange-500/20 bg-gradient-to-t from-orange-600/10 to-transparent backdrop-blur-md text-white/50"
-                    : "border-white/5 bg-zinc-950/80 backdrop-blur-sm text-white/30"
-                }`}
-        >
-            <div className="max-w-7xl mx-auto px-6">
-                Todos los derechos reservados | &copy; 2026{" "}
-                <a
-                    href="https://codexa.uy"
-                    className="transition-colors no-underline text-white/40 hover:text-white"
-                >
-                    Code<span className={isBarberoX ? "text-[#00CCC2]" : "text-accent"}>x</span>a.uy
-                </a>
-            </div>
-        </footer>
-    );
+export function Footer() {
+  return (
+    <footer className="site-footer">
+      <div className="footer-shell">
+        <Link href="/" className="footer-logo" aria-label="KODEBIX, volver al inicio">
+          <KodebixLogo />
+        </Link>
+        <p>Productos digitales para operaciones que necesitan orden.</p>
+        <div className="footer-links">
+          <a href="/politica-de-privacidad">Privacidad</a>
+          <a href="/terminos-y-condiciones">Términos</a>
+          <a href="/eliminacion-de-datos">Eliminar datos</a>
+        </div>
+        <small>© 2026 KODEBIX · kodebix.com</small>
+      </div>
+    </footer>
+  );
 }

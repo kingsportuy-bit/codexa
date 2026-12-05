@@ -1,12 +1,19 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { useMotionMode } from "./MotionMode";
 
 export function ShootingStars() {
     const canvasRef = useRef<HTMLCanvasElement>(null);
+    const { reduced } = useMotionMode();
 
     useEffect(() => {
         const canvas = canvasRef.current;
+        if (reduced) {
+            canvas?.getContext("2d")?.clearRect(0, 0, canvas.width, canvas.height);
+            return;
+        }
+
         if (!canvas) return;
 
         const ctx = canvas.getContext("2d");
@@ -157,7 +164,7 @@ export function ShootingStars() {
             cancelAnimationFrame(animId);
             window.removeEventListener("resize", resize);
         };
-    }, []);
+    }, [reduced]);
 
     return (
         <canvas

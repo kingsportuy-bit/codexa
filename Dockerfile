@@ -22,5 +22,8 @@ RUN npm run build
 # Exponer puerto 3000
 EXPOSE 3000
 
+HEALTHCHECK --interval=15s --timeout=5s --start-period=30s --retries=3 \
+  CMD wget -qO- http://127.0.0.1:3000/ >/dev/null || exit 1
+
 # Iniciar la aplicación Next.js
 CMD ["npm", "start"]

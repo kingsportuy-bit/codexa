@@ -1,8 +1,8 @@
 import React from 'react';
 
 export const metadata = {
-  title: 'Política de Privacidad | Codexa',
-  description: 'Política de Privacidad de Codexa',
+  title: 'Política de Privacidad | KODEBIX',
+  description: 'Política de Privacidad de KODEBIX',
 };
 
 export default function PoliticaDePrivacidad() {
@@ -42,7 +42,7 @@ export default function PoliticaDePrivacidad() {
             <ul className="list-disc pl-6 mt-2 space-y-2">
               <li>Con su consentimiento.</li>
               <li>Para cumplir con las leyes aplicables o responder a procesos legales válidos.</li>
-              <li>Para proteger los derechos, propiedad o seguridad de Codexa, nuestros usuarios o el público.</li>
+              <li>Para proteger los derechos, propiedad o seguridad de KODEBIX, nuestros usuarios o el público.</li>
             </ul>
           </section>
 
